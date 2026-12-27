@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peta burung Pulau Jawa</title>
+<meta name="claude:search" content="Peta interaktif Pulau Jawa dengan enam provinsi, berlatar pegunungan dan sawah. Klik provinsi untuk melihat enam jenis burung di contoh habitatnya, lalu klik burung untuk membaca nama, status kelangkaan, daerah asal, dan mendengar tiruan suaranya. Bergambar cerah seperti buku cerita; cocok sebagai atlas burung, ensiklopedia mini, atau media belajar IPA dan IPS.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Tema terang = pagi hari, tema gelap = senja */
+:root{color-scheme:light dark;
+--sky1:light-dark(#4fb3e0,#3b3a78);--sky2:light-dark(#fdf0c8,#f39a6b);--sun:light-dark(#fff6cf,#ffd98a);--cloud:light-dark(#ffffff,#f3b7a2);
+--far:light-dark(#a5cfd8,#a8688a);--mt:light-dark(#5b9aa6,#694a7c);--mtdark:light-dark(#437f90,#50396a);--mtlight:light-dark(#86bbb8,#93608a);
+--hill2:light-dark(#2c7048,#2d3f52);--laut1:light-dark(#8fdcdf,#8a6a9c);--laut2:light-dark(#2f9fbd,#3a3f7a);--tepi:light-dark(#d9f5ec,#c79ab4);
+--card:light-dark(#fffdf5,#231f3d);--ink:light-dark(#17352b,#fdf3e3);--soft:light-dark(#4d675c,#cfc3d6);--line:light-dark(#dbe3d2,#4a4469);--acc:#e8472b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--hill2);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,button{font-family:"Baloo 2",system-ui,sans-serif}
+button{font-size:16px;font-weight:600;color:inherit;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#dunia{position:fixed;inset:0;width:100%;height:100%;display:block}
+.burung,.prov{cursor:pointer}
+.prov .atas{transition:filter .2s}.prov:hover .atas{filter:brightness(1.12)}
+.nama{font-family:"Baloo 2",sans-serif;font-weight:700;text-anchor:middle;fill:#12323c;stroke:#fffdf5;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.nama .lok{font-family:"Nunito Sans",sans-serif;font-weight:600}
+.goyang{animation:goyang 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes goyang{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.awan{animation:awan 90s linear infinite alternate}
+@keyframes awan{to{transform:translateX(160px)}}
+.ombak{animation:awan 24s ease-in-out infinite alternate}
+#judul{position:fixed;left:max(20px,3vw);top:16px;max-width:calc(100% - 250px);color:light-dark(#0d3346,#fff6e6);pointer-events:none}
+#judul h1{font-size:clamp(28px,4.2vw,46px);line-height:1;font-weight:800;margin:0 0 4px;text-wrap:balance}
+#judul p{margin:0;font-weight:700;line-height:1.3}
+#atas{position:fixed;right:max(16px,3vw);top:16px;display:flex;gap:8px}
+#atas button{background:var(--card);border-radius:22px;padding:0 18px}
+#atas #balik{background:#c9371d;color:#fff}
+@media(max-width:640px){#judul{max-width:calc(100% - 32px);top:68px;left:16px}#atas{top:12px;left:16px;right:16px;justify-content:space-between;flex-direction:row-reverse}}
+</style>
+<svg id="dunia" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-label="Peta Pulau Jawa di antara pegunungan dan sawah">
+  <defs>
+    <linearGradient id="gLangit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".42" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="gLaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--laut1)"/><stop offset=".6" style="stop-color:var(--laut2)"/></linearGradient>
+    <clipPath id="kGunung"><path id="pGunung" d="M130,610 C300,560 420,470 520,372 C556,336 580,300 604,268 L628,252 L650,262 L676,292 L704,284 C730,250 752,214 776,190 L800,176 L822,184 L846,214 L872,240 L900,236 L926,252 C956,292 990,330 1040,378 C1130,462 1270,560 1470,610Z"/></clipPath>
+    <pattern id="padi" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M1.5,5.5V3.4M6,2.4V.4" stroke="#1d5a34" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/></pattern>
+    <g id="gunungBesar"><use href="#pGunung" style="fill:var(--mt)"/><g clip-path="url(#kGunung)">
+      <path style="fill:var(--mtdark)" d="M604,240C600,320 560,400 500,470C470,520 400,570 330,620H100V240Z"/>
+      <path style="fill:var(--mtdark)" d="M800,160C790,250 806,300 770,370C740,440 700,520 610,620H560C640,500 660,400 690,300Z"/>
+      <path style="fill:var(--mtdark)" d="M900,220C894,300 930,350 920,420C916,500 860,560 830,620H760C820,520 850,420 850,330C850,290 850,250 872,230Z"/>
+      <path style="fill:var(--mtlight)" d="M812,170C840,230 880,250 886,300C850,270 826,230 812,170ZM912,230C980,330 1060,420 1200,520C1080,470 960,360 912,230ZM628,244C650,300 660,330 650,380C630,340 622,300 628,244Z"/></g></g>
+    <g id="kerucut"><path d="M-22,8C-12,2 -6,-10 -4,-20L4,-20C6,-10 12,2 22,8C10,12 -10,12 -22,8Z" fill="#4f8794"/><path d="M-22,8C-12,2 -6,-10 -4,-20L0,-20C-2,-6 -4,4 -8,10.6C-14,10.4 -19,9.6 -22,8Z" fill="#38697a"/><path d="M-4,-20L4,-20L5,-14L1.5,-16L-1,-13L-4.8,-15Z" fill="#f2efe0"/></g>
+  </defs>
+  <rect y="-900" width="1600" height="901" style="fill:var(--sky1)"/>
+  <rect width="1600" height="900" fill="url(#gLangit)"/>
+  <circle cx="1130" cy="150" r="100" style="fill:var(--sun);opacity:.3"/><circle cx="1130" cy="150" r="56" style="fill:var(--sun)"/>
+  <g class="awan" style="fill:var(--cloud);opacity:.85">
+    <path d="M330,170c-34,0-40-38-6-42c4-36 58-42 72-12c26-18 58 0 54 26c30,2 26,28 2,28z"/>
+    <path d="M1300,110c-28,0-32-30-4-34c6-28 46-32 58-8c24-12 46 4 42 22c24,2 20,20 0,20z"/>
+    <path d="M720,90c-24,0-26-22-2-26c8-22 40-20 48-2c20-8 36 4 32 16c16,2 12,12 0,12z" opacity=".7"/>
+  </g>
+  <path style="fill:var(--far)" d="M0,330C120,310 190,250 270,226C340,250 420,300 520,316H1080C1180,290 1250,236 1330,220C1420,240 1500,290 1600,306V380H0Z"/>
+  <use href="#gunungBesar" transform="translate(-190 58) scale(.5)"/>
+  <use href="#gunungBesar" transform="translate(1010 92) scale(.44)"/>
+  <use href="#gunungBesar" transform="translate(300 -6) scale(.62)"/>
+  <path style="fill:var(--hill2)" d="M0,352C60,338 100,346 150,338C240,326 300,350 380,342C470,332 520,352 620,346C740,338 800,354 900,344C1010,334 1080,352 1180,344C1290,334 1370,350 1460,340C1520,334 1560,342 1600,338V384H0Z"/>
+  <rect y="368" width="1600" height="540" fill="url(#gLaut)"/>
+  <g class="ombak" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round" fill="none"><path d="M60,430h90M300,396h50M520,410h110M900,400h70M1260,418h120M1480,460h60M-40,620h80M180,700h110M1380,650h110M620,716h90M1010,700h60"/></g>
+  <g id="sawah"></g>
+  <g id="depan"></g>
+  <rect y="690" width="1600" height="210" style="fill:light-dark(transparent,rgb(38 22 82/.42));pointer-events:none"/>
+  <g id="peta"></g>
+  <g id="tanda"></g>
+  <circle id="sorot" pointer-events="none" r="150" style="fill:var(--sun)" opacity="0"/>
+  <g id="kawanan"></g>
+</svg>
+
+<header id="judul"><h1 id="h1">Peta burung Pulau Jawa</h1><p id="ajakan">Klik salah satu provinsi untuk melihat burungnya</p></header>
+<div id="atas"><button id="balik" type="button" hidden>Kembali ke peta</button><button id="jeda" type="button">Jeda</button></div>
+
+<style>
+#kartu{position:fixed;right:max(16px,3vw);top:76px;bottom:112px;margin-block:auto;height:fit-content;max-height:calc(100% - 188px);overflow:auto;width:min(390px,46vw);background:var(--card);border-radius:22px;padding:20px 22px 22px;box-shadow:0 10px 0 rgb(0 30 20/.16)}
+#kartu[hidden]{display:none}
+#kartu h2{font-size:32px;line-height:1.05;margin:0 48px 0 0;font-weight:800}
+#kartu .latin{margin:2px 0 12px;font-style:italic;color:var(--soft)}
+#kartu h3{font-size:17px;line-height:1.2;margin:14px 0 4px}
+#kartu p{margin:0}
+#tutup{position:absolute;right:14px;top:14px;width:44px;background:var(--line);border-radius:50%;font-size:24px;line-height:1}
+#cap{display:inline-block;border-radius:8px;padding:2px 12px;font:700 19px/1.5 "Baloo 2",sans-serif;color:#fff}
+#tangga{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px 0 6px;padding:0;list-style:none;font-size:13px;color:var(--soft)}
+#tangga li{border-top:8px solid var(--line);padding-top:3px}
+#tangga li.on{color:var(--ink);font-weight:700}
+#bunyi{display:flex;align-items:center;gap:12px;margin-top:6px}
+#putar{background:var(--acc);color:#fff;background:#c9371d;border-radius:22px;padding:0 20px;flex:none}
+#nada{width:100%;height:48px;overflow:visible}
+#nada path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#jarum{stroke:var(--acc);stroke-width:2}
+#kartu a{color:inherit;font-weight:700}
+#kartu small{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+@media(max-width:640px){#kartu{left:10px;right:10px;width:auto;top:auto;bottom:104px;max-height:54%;margin:0;padding:16px 18px}#kartu h2{font-size:27px}}
+
+#muncul{display:flex;flex-wrap:wrap;gap:6px}
+#muncul button{background:var(--line);border-radius:22px;padding:0 14px;font-size:15px}
+#muncul button[aria-current=true]{background:var(--ink);color:var(--card)}
+</style>
+<section id="kartu" aria-live="polite" hidden>
+  <button id="tutup" type="button" aria-label="Tutup penjelasan">×</button>
+  <h2 id="nama"></h2><p class="latin" id="latin"></p>
+  <span id="cap"></span>
+  <ol id="tangga"></ol>
+  <p id="alasan"></p>
+  <h3>Daerah asal</h3><p id="asal"></p>
+  <h3>Suara</h3><p id="ucap"></p>
+  <div id="bunyi"><button id="putar" type="button">Putar suara</button><svg id="nada" aria-hidden="true"></svg></div>
+  <small id="catatan"></small>
+  <h3>Muncul di provinsi</h3><div id="muncul"></div>
+  <h3>Tahukah kamu?</h3><p id="fakta"></p>
+</section>
+
+<style>
+#bawah{position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:12px;padding:10px max(16px,3vw) 14px;background:var(--card)}
+#hitung{flex:none;width:92px;font:700 15px/1.15 "Baloo 2",sans-serif}
+#hitung b{display:block;font-size:25px;line-height:1}
+#daftar{display:flex;gap:6px;overflow-x:auto;flex:1;padding:3px}
+#daftar button{flex:1 0 104px;background:none;border-radius:14px;padding:4px 6px;font-size:14px;line-height:1.1;border:2px solid transparent}
+#daftar button[aria-pressed=true]{border-color:var(--acc)}
+#daftar svg{display:block;width:100%;height:42px;pointer-events:none}
+#daftar .belum svg{filter:brightness(0);opacity:.35}
+:root[data-theme=dark] #daftar .belum svg{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #daftar .belum svg{filter:brightness(0) invert(1)}}
+#tanya{flex:none;width:44px;border-radius:50%;background:var(--line);font-size:20px}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px;width:min(560px,calc(100% - 32px));max-height:80%}
+dialog::backdrop{background:rgb(0 20 20/.5)}dialog h2{margin:0 0 8px;font-size:28px;line-height:1.1}dialog a{color:inherit}dialog li{margin-bottom:6px}dialog button{background:#c9371d;color:#fff;border-radius:22px;padding:0 22px}
+@media(max-width:640px){#hitung{width:66px;font-size:13px}#daftar button{flex:0 0 92px}}
+
+#daftar .p svg{filter:none!important;opacity:1!important}
+</style>
+<nav id="bawah" aria-label="Pilihan">
+  <div id="hitung" aria-live="polite"></div>
+  <div id="daftar"></div>
+  <button id="tanya" type="button" aria-label="Sumber dan catatan">?</button>
+</nav>
+<dialog id="info">
+  <h2>Sumber dan catatan</h2>
+  <p>Titik di peta adalah contoh lokasi, bukan seluruh daerah sebaran. Burung yang umum, seperti cekakak jawa dan blekok sawah, hidup di jauh lebih banyak tempat.</p>
+  <p>Status mengikuti Daftar Merah IUCN melalui BirdLife International, diperiksa Desember 2026. "Langka" mencakup kategori Rentan, Genting, dan Kritis.</p>
+  <ul>
+    <li>BirdLife: <a href="https://datazone.birdlife.org/species/factsheet/javan-hawk-eagle-nisaetus-bartelsi/text">elang jawa</a>, <a href="https://datazone.birdlife.org/species/factsheet/javan-green-magpie-cissa-thalassina">ekek-geling jawa</a>, <a href="https://datazone.birdlife.org/species/factsheet/javan-trogon-apalharpactes-reinwardtii/text">luntur jawa</a>, <a href="https://datazone.birdlife.org/species/factsheet/green-peafowl-pavo-muticus/details">merak hijau</a>, <a href="https://datazone.birdlife.org/species/factsheet/javan-coucal-centropus-nigrorufus/text">bubut jawa</a>, <a href="https://datazone.birdlife.org/species/factsheet/java-sparrow-padda-oryzivora/text">gelatik jawa</a>, <a href="https://datazone.birdlife.org/species/factsheet/black-winged-myna-acridotheres-melanopterus/text">jalak putih</a>, <a href="https://datazone.birdlife.org/species/factsheet/javan-blue-banded-kingfisher-alcedo-euryzona/text">raja-udang kalung-biru</a></li>
+    <li>Mongabay Indonesia: <a href="https://mongabay.co.id/2020/02/02/burung-terancam-punah-penghuni-pulau-rambut/">bluwok di Pulau Rambut</a>, <a href="https://mongabay.co.id/2025/05/01/burung-hutan-petungkriyono-jadi-buruan-para-pemuda-jaga-bersama/">burung Petungkriyono</a>, <a href="https://mongabay.co.id/2023/12/10/elang-bondol-maskot-jakarta-yang-kian-pudar/">elang bondol</a>, <a href="https://mongabay.co.id/2016/04/18/begini-kondisi-habitat-blekok-di-tengah-pembangunan-bandung-teknopolis/amp/">Kampung Blekok Bandung</a></li>
+    <li>UGM: <a href="https://ugm.ac.id/?p=6067">kuntul kerbau di Ketingan</a>. Biodiversitas: <a href="https://smujo.id/biodiv/article/download/499/521/519">kuntul di Pulau Dua</a>. Jurnal Pertanian Terpadu: <a href="https://ojs.stiperkutim.ac.id/index.php/jpt/article/download/580/286">gelatik di Gunung Sewu</a></li>
+    <li>IUCN Hornbill Group: <a href="https://iucnhornbills.org/wreathed-hornbill">julang emas</a>. Heron Conservation: <a href="https://www.heronconservation.org/herons-of-the-world/list-of-herons/javan-pond-heron">blekok sawah</a>. Seasia: <a href="https://seasia.co/2026/12/07/javan-lapwing-declared-extinct-the-lost-wader-of-java">trulek jawa punah</a></li>
+    <li>Batas provinsi: <a href="https://www.naturalearthdata.com">Natural Earth</a>, disederhanakan. Bukan untuk acuan batas resmi.</li>
+  </ul>
+  <p>Suara adalah tiruan komputer, bukan rekaman. Gambar disederhanakan dan ukurannya tidak sesuai skala.</p>
+  <p><button id="tutupInfo" type="button">Tutup</button></p>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const INK = '#1b1a22';
+
+/* =====================================================================
+   1. DATA BURUNG — ubah atau tambah burung di sini.
+   status : 0 tersebar, 1 rentan, 2 genting, 3 kritis, 4 punah
+   kepak  : kecepatan kepakan sayap      luncur : true jika suka melayang
+   lagu   : daftar nada [mulai, lama, [frekuensi...], jenis]
+            jenis: s = siulan, h = serak, w = desir, k = ketukan
+   ===================================================================== */
+const ulang = (n, jarak, buat) => Array.from({length:n}, (_, i) => buat(i * jarak, i));
+const BURUNG = [
+ {id:'elang', nama:'Elang jawa', latin:'Nisaetus bartelsi', status:2, ukuran:1.25, kepak:5, luncur:true,
+  alasan:'Terancam punah. Diperkirakan tersisa sekitar 511 pasang di hutan-hutan Jawa.',
+  asal:'Endemik Pulau Jawa: tidak hidup liar di tempat lain. Gunung Salak salah satu rumahnya.',
+  ucap:'Siulan tinggi melengking, "ii-iiiw".', lagu:[[0,.2,[2500,2900],'s'],[.28,.6,[3000,3300,2500],'s'],[1.3,.2,[2500,2900],'s'],[1.58,.7,[3000,3400,2400],'s']],
+  fakta:'Jambulnya yang tegak membuat burung ini sering disamakan dengan Garuda, lambang negara Indonesia.'},
+ {id:'ekek', nama:'Ekek-geling jawa', latin:'Cissa thalassina', status:3, ukuran:.95, kepak:10,
+  alasan:'Selangkah lagi punah di alam. Diperkirakan tinggal 50 sampai 249 ekor dewasa.',
+  asal:'Endemik hutan pegunungan Jawa bagian barat.',
+  ucap:'Siulan nyaring disusul ocehan serak yang cepat.', lagu:[[0,.16,[2100,2900],'s'],[.22,.16,[2100,2900],'s'],[.46,.3,[3000,2000],'s'],...ulang(6,.1,t=>[.95+t,.07,[1500,1200],'h'])],
+  fakta:'Burung ini pandai meniru suara burung lain. Karena itu ia banyak ditangkap untuk melatih burung lomba.'},
+ {id:'luntur', nama:'Luntur jawa', latin:'Apalharpactes reinwardtii', status:1, ukuran:1, kepak:8,
+  alasan:'Jumlahnya kecil dan terus turun: sekitar 2.500 sampai 9.999 ekor dewasa.',
+  asal:'Endemik hutan pegunungan Jawa, terutama Jawa Barat, termasuk Gunung Salak dan Halimun.',
+  ucap:'Suara serak dan keras, "cierr, cierr".', lagu:[[0,.42,[1900,1400],'h'],[.75,.42,[1900,1400],'h'],[1.5,.5,[1950,1300],'h']],
+  fakta:'Burung ini sering duduk diam di dahan sehingga sulit terlihat, walau perutnya kuning terang.'},
+ {id:'julang', nama:'Julang emas', latin:'Rhyticeros undulatus', status:1, ukuran:1.35, kepak:4.5, luncur:true,
+  alasan:'Berkurang karena hutan ditebang dan perburuan.',
+  asal:'Bukan endemik. Asalnya Asia Tenggara, dari India timur laut sampai Sumatra, Kalimantan, Jawa, dan Bali.',
+  ucap:'Gonggongan pendek dua suku kata, "ku-kuk", ditambah desir sayap yang keras.', lagu:[[0,.28,[900,500],'w'],[.4,.28,[900,500],'w'],[.8,.16,[430,540],'h'],[1.02,.22,[420,310],'h'],[1.5,.16,[430,540],'h'],[1.72,.22,[420,310],'h']],
+  fakta:'Kepakan sayapnya bisa terdengar sampai kira-kira 1 kilometer.'},
+ {id:'cekakak', nama:'Cekakak jawa', latin:'Halcyon cyanoventris', status:0, ukuran:.85, kepak:13,
+  alasan:'Risiko rendah. Masih cukup umum, juga di sawah dan kebun.',
+  asal:'Endemik Pulau Jawa dan Bali.',
+  ucap:'Teriakan beruntun yang jauh terdengar, "ci-ri-ri-ri-ri".', lagu:ulang(12,.115,(t,i)=>[t,.085,[3700-i*70,3000-i*60],'s']),
+  fakta:'Walau masih kerabat raja-udang, ia lebih sering memakan serangga dan hewan darat kecil daripada ikan.'},
+ {id:'blekok', nama:'Blekok sawah', latin:'Ardeola speciosa', status:0, ukuran:1, kepak:6,
+  alasan:'Risiko rendah. Mudah ditemui di sawah, rawa, dan tambak.',
+  asal:'Bukan endemik. Tersebar luas di Asia Tenggara, termasuk Jawa.',
+  ucap:'Suara parau pendek, "krak!".', lagu:[[0,.26,[640,470],'h'],[.7,.26,[640,470],'h'],[1.25,.3,[660,440],'h']],
+  fakta:'Saat berdiri ia tampak cokelat dan tersamar. Begitu terbang, sayap putihnya langsung terlihat.'},
+ {id:'bondol', nama:'Bondol jawa', latin:'Lonchura leucogastroides', status:0, ukuran:.58, kepak:17,
+  alasan:'Risiko rendah. Sering terlihat berkelompok di sawah dan padang rumput.',
+  asal:'Asli Sumatra bagian selatan, Jawa, Bali, dan Lombok.',
+  ucap:'Cicitan kecil dan lembut, "ci-i-i".', lagu:ulang(9,.17,(t,i)=>[t+(i>4?.25:0),.07,[4300,3700],'s']),
+  fakta:'Panjang tubuhnya hanya sekitar 11 cm. Makanannya biji-bijian, termasuk padi.'},
+ {id:'trulek', nama:'Trulek jawa', latin:'Vanellus macropterus', status:4, ukuran:1, kepak:7,
+  alasan:'Terakhir tercatat sekitar tahun 1939-1940. Resmi dinyatakan punah pada 2026.',
+  asal:'Dulu endemik Pulau Jawa, di rawa dan muara sungai dekat pantai.',
+  ucap:'Tidak diketahui pasti. Bunyi ini hanya dugaan dari suara kerabatnya sesama trulek.', lagu:[[0,.12,[1700,2100],'s'],[.18,.2,[2300,1700],'s'],[.7,.12,[1700,2100],'s'],[.88,.2,[2300,1700],'s'],[1.4,.12,[1700,2100],'s'],[1.58,.24,[2300,1600],'s']],
+  fakta:'Di animasi ini ia dibuat tembus pandang karena hanya tinggal kenangan. Tidak ada yang bisa melihatnya lagi.'},
+
+ {id:'merak', nama:'Merak hijau', latin:'Pavo muticus', status:2, ukuran:1, kepak:7,
+  alasan:'Terancam punah karena perburuan dan hilangnya habitat. Di Baluran pernah terhitung 40 ekor (2017).',
+  asal:'Bukan endemik Jawa. Asalnya Asia Tenggara dan Tiongkok barat daya, tetapi di Indonesia hanya hidup di Jawa.',
+  ucap:'Teriakan nyaring dan jauh terdengar, "kei-yau".', lagu:[[0,.22,[900,1250],'h'],[.24,.5,[1250,760],'h'],[1.1,.22,[900,1250],'h'],[1.34,.55,[1250,740],'h']],
+  fakta:'Merak liar bisa terbang ke dahan tinggi untuk tidur, walau ekornya panjang.'},
+ {id:'elbon', nama:'Elang bondol', latin:'Haliastur indus', status:0, ukuran:1.15, kepak:5, luncur:true,
+  alasan:'Risiko rendah di dunia, tetapi di Jakarta sudah jarang dan perlu dilindungi.',
+  asal:'Bukan endemik. Tersebar dari Asia Selatan sampai Australia, terutama di pesisir.',
+  ucap:'Jeritan melengking seperti merengek, "iiii-wa".', lagu:[[0,.9,[2300,2700,2500,2000],'s'],[1.2,.9,[2300,2750,2500,1900],'s']],
+  fakta:'Burung ini menjadi maskot Jakarta sejak tahun 1989, bersama salak condet.'},
+ {id:'bubut', nama:'Bubut jawa', latin:'Centropus nigrorufus', status:1, ukuran:.95, kepak:9,
+  alasan:'Jarang ditemukan karena hutan bakau dan rawa tempat hidupnya menyusut.',
+  asal:'Endemik Jawa, di bakau dan rawa pesisir. Pada 2023 dilaporkan juga terlihat di Bali dan Madura.',
+  ucap:'Dengungan rendah berulang, "but-but-but".', lagu:ulang(8,.23,(t,i)=>[t,.15,[430-i*9,350-i*8],'s']),
+  fakta:'Namanya diambil dari bunyi suaranya. Ia masih satu keluarga dengan burung kukuk.'},
+ {id:'bluwok', nama:'Bangau bluwok', latin:'Mycteria cinerea', status:2, ukuran:1.2, kepak:4.5, luncur:true, xc:'Milky Stork',
+  alasan:'Terancam punah. Pulau Rambut adalah tempat berbiak terakhirnya di Jawa.',
+  asal:'Bukan endemik. Hidup di pesisir Asia Tenggara, termasuk Sumatra, Jawa, dan Sulawesi.',
+  ucap:'Hampir tidak bersuara. Di sarang ia mengatup-ngatupkan paruhnya, "tak-tak-tak".', lagu:ulang(16,.085,(t,i)=>[t+(i>7?.4:0),.04,[1500,900],'k']),
+  fakta:'Tingginya sekitar 95 sampai 110 cm, hampir setinggi anak TK.'},
+ {id:'udang', nama:'Raja-udang kalung-biru jawa', latin:'Alcedo euryzona', status:3, ukuran:.78, kepak:15, xc:'Javan Blue-banded Kingfisher',
+  alasan:'Kritis. Jumlahnya diperkirakan paling banyak sekitar 250 ekor.',
+  asal:'Endemik Jawa, di sungai jernih dalam hutan.',
+  ucap:'Cicitan pendek dan sangat tinggi, "cii, cii".', lagu:[[0,.13,[6200,5600],'s'],[.35,.13,[6200,5600],'s'],[.9,.13,[6200,5600],'s'],[1.25,.13,[6200,5600],'s']],
+  fakta:'Sempat lama tidak terlihat, lalu ditemukan lagi di hutan Petungkriyono tahun 2018.'},
+ {id:'gelatik', nama:'Gelatik jawa', latin:'Padda oryzivora', status:2, ukuran:.72, kepak:16, xc:'Java Sparrow',
+  alasan:'Terancam punah karena terlalu banyak ditangkap untuk dipelihara. Tersisa sekitar 1.000 sampai 2.499 ekor dewasa.',
+  asal:'Endemik Jawa, Bali, dan mungkin Madura. Kini juga hidup di banyak negara karena dibawa manusia.',
+  ucap:'Bunyi pendek dan tajam, "tik, tik", kadang "tup" yang lembut.', lagu:ulang(7,.24,(t,i)=>[t,.05,i%3===2?[1500,1300]:[3100,2700],'s']),
+  fakta:'Dulu kawanan gelatik biasa menyerbu sawah. Sekarang burung ini justru sulit ditemukan di Jawa.'},
+ {id:'jalak', nama:'Jalak putih', latin:'Acridotheres melanopterus', status:2, ukuran:.85, kepak:12,
+  alasan:'Terancam punah karena penangkapan. Kelompok terbesarnya, sekitar 180 ekor, ada di Baluran.',
+  asal:'Endemik Jawa dan Bali.',
+  ucap:'Siulan pendek bercampur ocehan serak.', lagu:[[0,.14,[2600,3100],'s'],[.2,.18,[3100,2200],'s'],...ulang(4,.12,t=>[.5+t,.08,[1700,1300],'h']),[1.1,.14,[2600,3200],'s'],[1.3,.2,[3200,2100],'s']],
+  fakta:'Yang tinggal di Jawa Timur punggungnya kelabu. Yang di bagian lain Jawa punggungnya putih.'},
+ {id:'kuntul', nama:'Kuntul kerbau', latin:'Bubulcus ibis', status:0, ukuran:1, kepak:6, xc:'Cattle Egret',
+  alasan:'Risiko rendah. Sering terlihat berkelompok di sawah.',
+  asal:'Bukan endemik. Tersebar sangat luas di dunia, termasuk hampir seluruh Indonesia.',
+  ucap:'Suara parau pendek saat di sarang, "krok, krok".', lagu:[[0,.18,[520,430],'h'],[.35,.18,[520,430],'h'],[.9,.24,[540,400],'h'],[1.3,.18,[520,430],'h']],
+  fakta:'Ia suka mengikuti kerbau atau traktor di sawah untuk memakan serangga yang beterbangan.'},
+];
+const B = Object.fromEntries(BURUNG.map(b => [b.id, b]));
+const STATUS = [
+ {cap:'Masih tersebar', langkah:'Tersebar', warna:'#23804a'},
+ {cap:'Langka: Rentan', langkah:'Rentan', warna:'#94680a'},
+ {cap:'Langka: Genting', langkah:'Genting', warna:'#b9521a'},
+ {cap:'Langka: Kritis', langkah:'Kritis', warna:'#c02a1c'},
+ {cap:'Punah', langkah:'Punah', warna:'#6a5d80'},
+];
+
+/* =====================================================================
+   2. DATA PROVINSI — burung: [id burung, bujur, lintang, nama lokasi]
+   ===================================================================== */
+const PROVINSI = [
+ {id:'banten', nama:'Banten', warna:'#f4c84a', tua:'#c0922a', burung:[
+  ['merak',105.34,-6.78,'Ujung Kulon'],['elang',105.58,-6.80,'Ujung Kulon'],['bubut',105.62,-6.62,'pesisir Ujung Kulon'],
+  ['kuntul',106.19,-6.03,'Pulau Dua, Serang'],['blekok',106.42,-6.12,'sawah pantai utara'],['cekakak',106.12,-6.42,'kebun Pandeglang']]},
+ {id:'jakarta', nama:'DKI Jakarta', warna:'#f08a5c', tua:'#b95a34', pulau:[[106.54,-5.70],[106.69,-5.975]], burung:[
+  ['elbon',106.54,-5.70,'Pulau Kotok'],['bluwok',106.69,-5.975,'Pulau Rambut'],['kuntul',106.70,-5.98,'Pulau Rambut'],
+  ['bubut',106.77,-6.115,'Muara Angke'],['blekok',106.75,-6.13,'rawa Muara Angke'],['bondol',106.83,-6.28,'taman kota']]},
+ {id:'jabar', nama:'Jawa Barat', warna:'#a3d65c', tua:'#6c9d34', burung:[
+  ['elang',106.73,-6.70,'Gunung Salak'],['luntur',106.98,-6.80,'Gede Pangrango'],['ekek',107.45,-7.12,'hutan pegunungan'],
+  ['trulek',107.75,-6.28,'dulu di pantai utara'],['blekok',107.70,-6.96,'Kampung Blekok, Bandung'],['cekakak',108.22,-7.33,'sawah Tasikmalaya']]},
+ {id:'jateng', nama:'Jawa Tengah', warna:'#5cc0a4', tua:'#358871', burung:[
+  ['bubut',108.86,-7.68,'Segara Anakan'],['elang',109.22,-7.24,'Gunung Slamet'],['udang',109.70,-7.13,'sungai Petungkriyono'],
+  ['julang',109.76,-7.17,'hutan Petungkriyono'],['kuntul',110.41,-7.05,'Srondol, Semarang'],['cekakak',110.25,-7.50,'sawah Magelang']]},
+ {id:'diy', nama:'DI Yogyakarta', warna:'#ee7f86', tua:'#b54c56', burung:[
+  ['elang',110.43,-7.60,'lereng Merapi'],['kuntul',110.33,-7.72,'Desa Ketingan'],['blekok',110.24,-7.80,'sawah Sleman'],
+  ['cekakak',110.13,-7.77,'Jatimulyo, Kulon Progo'],['bondol',110.33,-7.92,'sawah Bantul'],['gelatik',110.66,-8.02,'Gunung Sewu']]},
+ {id:'jatim', nama:'Jawa Timur', warna:'#d8db57', tua:'#9b9c2c', burung:[
+  ['bubut',112.82,-7.31,'Wonorejo, Surabaya'],['merak',114.36,-7.83,'Baluran'],['jalak',114.40,-7.88,'Baluran'],
+  ['julang',114.38,-8.62,'Alas Purwo'],['elang',112.69,-8.40,'Pulau Sempu'],['trulek',113.18,-8.24,'dulu di pantai selatan']]},
+];
+// bentuk provinsi dari Natural Earth (sudah diubah ke koordinat gambar)
+const BENTUK = {"jatim":{"d":"M1225.7,426.4L1227.3,427.3L1228.2,429.3L1228.3,431.3L1227.7,432.2L1222.3,433.4L1210.7,433.4L1209.2,432.4L1208.6,430.2L1209.2,427.8L1211.2,426.4L1210.2,424.3L1217.6,425.9ZM974.2,174.2L980.7,179.6L984.1,181.3L993.9,183.9L1004.8,185.2L1012.7,181.7L1015.9,180.9L1018.5,181.7L1023.5,186.7L1031.9,197.7L1034.3,199.6L1037.6,200.3L1044.0,200.2L1050.2,199.3L1055.1,197.6L1062.6,197.3L1065.6,196.8L1071.6,194.7L1075.1,194.3L1082.6,196.1L1085.5,194.3L1088.4,195.1L1095.1,200.3L1098.3,201.3L1101.3,201.3L1103.3,199.8L1104.2,196.8L1104.1,193.8L1104.9,193.6L1107.1,194.3L1109.0,196.5L1110.2,199.3L1110.0,202.5L1107.7,208.3L1107.1,211.9L1111.0,218.3L1112.2,219.5L1113.8,220.1L1118.0,219.0L1119.2,221.5L1112.2,223.8L1111.1,225.1L1111.7,226.8L1114.4,231.6L1118.1,233.6L1120.5,236.1L1121.8,239.1L1121.1,241.7L1119.0,242.7L1110.2,241.7L1112.5,245.0L1116.2,247.3L1124.3,250.9L1130.8,243.6L1134.2,242.7L1136.5,243.6L1138.5,245.6L1142.2,252.0L1142.6,256.5L1141.2,264.5L1141.1,270.4L1139.9,273.3L1134.4,277.1L1133.2,279.5L1133.2,291.6L1145.4,300.6L1163.9,308.7L1173.4,309.8L1176.2,311.0L1184.3,318.3L1187.4,320.5L1197.1,323.4L1203.2,322.4L1206.1,323.8L1209.7,328.4L1211.7,329.4L1215.2,329.0L1218.0,327.9L1223.2,324.4L1228.4,321.7L1237.0,319.7L1241.7,317.0L1245.2,316.5L1264.2,319.4L1270.2,317.4L1273.6,317.6L1279.4,319.8L1282.7,320.3L1285.4,319.6L1290.2,314.4L1292.8,313.0L1300.8,314.4L1303.9,314.0L1306.0,313.2L1316.4,304.4L1320.7,303.5L1325.3,306.2L1331.1,313.6L1334.5,316.5L1339.1,318.4L1342.6,318.5L1351.7,316.5L1353.9,317.2L1359.3,322.4L1361.5,323.8L1364.7,324.4L1369.6,324.4L1373.4,327.2L1379.1,330.3L1381.2,332.6L1382.2,335.7L1381.2,345.1L1378.3,350.6L1379.3,355.6L1379.2,362.7L1373.1,383.9L1367.4,413.1L1366.3,422.2L1368.3,427.3L1369.0,437.0L1370.8,438.3L1372.6,436.7L1373.2,426.4L1375.8,429.0L1376.4,433.7L1376.2,443.3L1377.2,446.3L1379.0,449.3L1381.3,451.6L1383.8,452.5L1388.6,453.0L1392.3,455.5L1400.0,458.3L1402.1,461.8L1403.9,463.6L1405.3,465.9L1405.2,469.6L1401.2,474.7L1395.1,475.0L1382.3,470.7L1379.0,470.1L1370.8,470.7L1367.6,469.7L1368.0,467.5L1371.2,463.6L1370.2,458.4L1365.0,453.6L1358.2,450.6L1352.2,450.5L1346.2,454.2L1342.8,455.6L1339.5,451.8L1335.6,452.1L1329.2,454.5L1322.7,453.5L1321.4,452.9L1320.1,450.1L1318.7,449.5L1313.3,451.6L1311.1,451.8L1309.3,449.5L1310.2,444.1L1308.8,443.3L1302.7,445.4L1296.4,443.9L1292.7,442.3L1290.2,440.3L1288.2,442.4L1286.8,435.3L1285.7,434.3L1281.0,435.3L1279.0,436.5L1277.6,438.3L1276.3,438.4L1273.7,438.3L1273.1,437.8L1273.2,434.3L1271.3,433.0L1268.6,433.7L1266.2,433.4L1264.1,431.9L1261.5,428.1L1255.2,426.4L1251.7,423.2L1245.0,423.7L1239.6,420.7L1236.1,416.1L1233.1,415.8L1228.4,418.0L1225.7,416.7L1218.5,408.3L1215.2,406.1L1209.2,403.5L1203.1,401.9L1196.9,401.4L1178.2,403.6L1171.9,405.2L1166.1,408.2L1158.8,416.7L1153.8,420.0L1149.1,418.2L1147.2,418.4L1143.7,415.9L1142.6,418.0L1141.4,418.9L1139.9,419.3L1136.5,417.5L1131.2,421.3L1124.5,422.7L1120.2,426.4L1111.4,421.8L1105.7,420.9L1098.0,418.2L1086.6,418.2L1084.3,417.6L1080.2,415.3L1077.0,415.2L1078.1,413.2L1075.5,410.9L1071.9,409.5L1065.1,409.1L1059.6,411.1L1057.7,410.9L1055.2,409.1L1052.5,408.2L1025.6,405.4L1022.4,404.4L1017.7,401.4L1016.3,401.5L1011.4,405.1L1010.1,405.2L1007.2,404.2L1003.7,400.9L1001.5,400.1L996.1,400.1L991.6,398.3L990.1,399.0L988.6,402.0L988.5,407.3L985.6,408.2L983.4,403.8L982.0,403.1L980.7,403.6L977.4,411.5L979.5,412.7L979.8,413.7L979.3,414.7L977.6,415.2L974.3,414.7L971.5,413.3L969.3,411.0L968.1,408.2L967.1,408.2L965.4,410.2L963.0,409.8L958.0,407.2L956.0,407.0L953.8,408.6L951.6,409.1L941.5,406.6L940.5,404.2L940.5,401.2L938.1,400.1L933.0,401.0L929.0,399.0L919.9,399.3L916.3,397.1L901.0,402.2L899.6,402.1L898.7,399.0L897.6,397.9L892.8,396.2L892.0,392.3L891.0,391.0L890.0,391.2L886.6,396.9L884.5,398.0L878.5,398.0L875.7,397.4L867.9,393.9L870.2,385.6L870.3,379.2L870.9,377.8L873.1,375.3L881.3,369.4L890.5,361.8L897.8,357.3L904.1,354.4L907.7,351.7L909.3,351.5L912.9,353.3L914.5,353.4L915.9,352.5L916.9,351.6L917.6,346.5L921.0,336.7L921.3,330.9L920.9,328.8L918.5,325.3L913.1,319.8L906.3,318.7L903.8,317.5L902.6,309.3L903.3,308.1L907.0,305.3L907.8,303.7L906.1,301.8L904.9,299.1L903.0,291.3L905.5,273.0L904.8,258.8L905.7,252.7L908.2,250.4L911.9,251.1L916.6,253.0L920.7,252.3L925.9,254.9L935.0,258.2L940.9,259.2L941.2,256.3L943.1,253.7L952.2,247.3L956.5,242.7L962.4,237.5L964.8,236.1L964.9,233.3L963.3,225.4L963.9,220.3L963.4,207.6L966.7,190.5L966.8,187.8L967.9,184.0ZM1320.7,200.8L1327.7,203.5L1330.0,205.6L1332.2,210.7L1328.1,210.9L1321.5,215.1L1311.2,216.4L1307.5,220.0L1304.6,220.7L1300.9,220.5L1298.2,222.1L1295.1,227.4L1297.4,228.0L1298.7,229.5L1298.7,231.1L1295.4,232.4L1289.5,232.8L1265.1,229.6L1262.2,232.7L1257.1,232.4L1254.6,233.8L1253.1,236.0L1248.2,247.8L1243.0,249.9L1240.3,247.3L1237.0,246.1L1229.7,246.8L1207.3,245.4L1204.7,244.2L1202.2,243.9L1195.2,246.3L1192.2,245.8L1191.2,240.7L1189.4,238.6L1189.3,237.8L1191.2,236.7L1191.2,235.6L1189.3,235.4L1185.9,233.9L1184.7,234.2L1184.0,235.7L1184.0,238.6L1183.1,239.7L1189.7,245.0L1189.2,246.8L1186.7,247.4L1141.4,237.1L1128.1,236.8L1127.1,235.2L1126.7,230.7L1126.9,228.6L1128.2,226.6L1127.1,225.6L1125.7,227.7L1124.4,226.9L1123.1,222.0L1123.4,219.1L1124.3,218.3L1129.2,217.5L1133.5,215.0L1137.7,211.0L1145.2,202.4L1144.9,200.0L1149.5,198.3L1155.6,197.5L1165.3,197.4L1177.8,195.9L1189.3,197.8L1207.9,197.6L1233.1,196.1L1244.8,198.1L1266.1,195.6L1283.8,196.1L1302.9,193.5L1309.3,194.3L1312.5,195.4L1318.1,198.5ZM1400.7,232.6L1403.7,232.8L1404.8,233.6L1405.0,237.4L1404.3,238.0L1387.0,236.7L1386.3,236.2L1386.9,233.7L1393.0,230.8L1394.3,230.6ZM1367.9,226.6L1371.9,232.7L1371.2,239.7L1369.2,239.6L1362.4,236.8L1361.5,235.1L1358.8,235.3L1356.8,234.5L1353.9,228.3L1353.4,225.3L1357.0,221.4L1361.0,220.8L1364.1,221.6L1366.2,223.6Z","kotak":[868,174,1405,475]},"jateng":{"d":"M568.7,186.0L572.8,190.5L575.9,191.2L579.5,191.1L581.6,190.1L582.6,188.1L582.9,184.7L584.2,182.4L587.0,182.3L591.8,184.2L597.4,188.6L600.9,189.6L604.9,192.2L609.8,192.2L635.4,195.1L648.0,192.8L656.0,184.2L661.7,189.1L689.9,193.2L714.9,201.4L721.3,202.1L727.6,202.0L746.7,199.3L750.3,198.3L755.9,192.2L757.5,192.8L758.9,197.3L761.0,198.7L767.8,201.8L772.8,203.3L781.9,209.4L785.6,209.8L790.6,207.1L796.6,206.2L801.0,204.3L806.9,198.0L813.4,189.3L824.1,167.5L826.0,161.0L827.1,149.4L827.8,146.6L829.1,144.9L829.6,143.0L828.0,139.8L831.0,139.2L832.5,138.1L834.9,134.8L836.6,133.5L844.0,130.5L848.0,129.8L853.0,127.8L861.9,126.7L865.0,125.6L872.0,129.8L876.4,129.7L877.6,128.2L883.6,133.4L884.7,135.4L885.6,141.2L888.0,146.3L893.4,161.8L896.0,167.1L897.1,168.0L926.0,171.1L929.5,171.0L938.6,169.1L940.8,167.6L948.0,158.0L951.9,160.4L960.2,162.0L965.1,164.1L974.2,174.2L967.9,184.0L966.8,187.8L966.7,190.5L963.4,207.6L963.9,220.3L963.3,225.4L964.9,233.3L964.8,236.1L962.4,237.5L956.5,242.7L952.2,247.3L943.1,253.7L941.2,256.3L940.9,259.2L935.0,258.2L925.9,254.9L920.7,252.3L916.6,253.0L911.9,251.1L908.2,250.4L905.7,252.7L904.8,258.8L905.5,273.0L903.0,291.3L904.9,299.1L906.1,301.8L907.8,303.7L907.0,305.3L903.3,308.1L902.6,309.3L903.8,317.5L906.3,318.7L913.1,319.8L920.0,327.2L920.9,328.8L921.3,330.9L921.0,336.7L917.6,346.5L916.9,351.6L914.5,353.4L912.9,353.3L909.3,351.5L907.7,351.7L904.1,354.4L897.8,357.3L890.5,361.8L881.3,369.4L873.1,375.3L870.9,377.8L870.3,379.2L870.2,385.6L867.9,393.9L865.9,393.0L853.2,390.1L852.2,380.2L850.4,380.1L848.4,381.0L847.2,380.0L846.6,378.5L845.7,352.8L845.0,348.8L844.8,342.0L844.1,339.1L842.9,337.5L840.0,335.9L830.6,334.0L825.4,334.5L814.5,334.2L808.4,332.6L804.0,328.6L801.6,324.8L799.3,319.4L793.9,295.8L790.0,300.2L774.0,311.9L767.8,318.7L767.0,317.0L766.6,313.1L765.9,312.4L762.1,312.8L753.2,311.6L749.9,313.0L748.5,316.1L748.7,320.0L748.3,322.9L747.0,325.5L737.2,339.3L736.2,344.2L720.1,339.2L716.3,336.7L712.9,337.7L707.7,336.5L702.5,334.6L693.9,332.9L679.9,328.4L655.0,325.5L646.2,327.3L644.5,324.9L641.9,323.4L643.1,321.0L642.9,320.3L637.8,318.4L598.3,314.5L590.8,316.7L587.1,321.1L586.1,321.2L580.2,316.7L572.1,315.9L569.6,314.9L567.9,313.3L566.7,306.5L565.5,303.3L563.4,303.8L558.8,306.2L554.7,311.2L546.3,304.3L545.1,302.4L545.1,300.3L546.3,296.4L546.3,292.4L543.3,281.7L542.6,275.4L541.6,272.0L540.9,270.9L536.6,269.3L535.6,264.0L534.6,263.5L529.5,264.7L527.9,264.3L526.0,260.9L518.7,259.0L517.8,254.4L521.3,243.0L522.0,237.4L523.2,235.6L524.9,234.3L527.6,233.5L535.8,234.2L539.5,234.0L541.2,233.3L546.6,229.8L552.0,224.1L553.8,220.4L553.3,213.4L554.9,203.8L558.2,198.0ZM586.8,325.0L587.5,325.6L590.2,325.5L590.8,326.4L590.3,328.0L589.2,328.2L583.9,327.1L575.9,324.4L567.4,322.9L563.2,321.1L557.0,322.0L554.8,321.4L553.9,319.3L554.4,316.6L555.8,314.4L557.9,313.3L565.6,316.9L573.1,317.9L577.8,319.4Z","kotak":[518,126,974,394]},"jabar":{"d":"M290.3,77.9L292.8,76.9L294.0,72.2L294.2,70.5L291.9,66.7L292.7,64.5L295.7,60.1L295.1,55.1L298.5,53.6L303.7,54.7L308.7,57.1L313.9,62.3L316.8,63.2L322.0,62.9L333.0,59.6L338.8,60.7L343.7,62.7L347.4,67.5L352.3,75.5L357.1,81.6L360.7,87.6L374.2,93.3L382.7,93.8L387.7,99.4L391.0,101.3L394.2,99.6L396.5,100.9L398.9,100.4L400.8,99.1L406.3,96.5L410.3,97.3L410.7,96.0L410.4,94.1L412.6,93.5L415.8,94.5L416.0,96.5L418.1,96.6L421.3,93.7L422.8,97.1L422.8,100.2L430.3,104.9L451.7,114.3L458.8,113.7L466.5,108.5L467.7,106.9L468.2,104.9L468.0,103.0L465.2,100.2L467.0,99.8L469.6,101.2L474.3,102.6L483.4,102.9L486.5,104.7L487.5,103.1L490.6,102.5L492.3,116.3L504.5,131.3L516.8,137.9L521.9,164.8L526.4,178.3L534.8,179.2L541.0,183.4L547.3,185.8L553.7,185.6L559.9,182.2L561.1,183.7L567.9,185.3L568.7,186.0L558.2,198.0L554.9,203.8L553.3,213.4L553.8,220.4L552.0,224.1L546.6,229.8L541.2,233.3L539.5,234.0L535.8,234.2L527.6,233.5L524.9,234.3L523.2,235.6L522.0,237.4L521.3,243.0L517.8,254.4L518.7,259.0L526.0,260.9L527.9,264.3L529.5,264.7L534.6,263.5L535.6,264.0L536.6,269.3L540.9,270.9L541.6,272.0L542.6,275.4L543.3,281.7L546.3,292.4L546.3,296.4L545.1,300.3L545.1,302.4L546.3,304.3L554.7,311.2L553.1,312.5L549.1,315.3L542.2,311.4L540.8,311.4L539.0,312.3L536.3,315.1L537.2,317.9L537.0,319.2L536.2,319.4L533.2,318.8L532.4,315.4L531.3,314.6L519.7,314.6L516.8,315.3L512.1,319.3L511.6,325.9L510.3,330.1L504.2,333.9L485.7,333.7L458.1,329.2L431.2,322.3L424.2,322.1L418.2,323.1L413.2,320.7L412.9,316.5L409.8,314.5L396.3,312.2L392.2,310.8L391.0,307.5L388.5,303.8L383.3,301.4L378.3,297.3L373.1,296.1L369.2,294.2L362.2,292.6L360.7,289.5L355.1,287.9L354.2,288.1L352.1,286.4L344.8,287.5L323.0,284.8L307.6,280.6L273.2,277.8L261.5,277.5L222.3,273.9L216.2,268.7L213.1,267.3L209.4,266.7L204.1,269.1L204.3,262.7L200.8,259.0L201.9,252.8L201.6,249.8L202.4,247.3L204.2,244.0L206.6,241.0L209.2,239.7L214.2,239.4L215.1,237.9L212.7,234.7L221.0,225.1L224.9,221.4L225.1,215.9L224.4,210.9L220.6,208.1L216.3,208.5L211.9,206.8L207.9,208.0L205.1,212.1L204.0,208.5L204.0,206.5L206.2,199.4L211.8,189.3L219.9,181.5L220.2,179.2L217.4,176.7L210.8,174.4L208.3,168.8L205.2,143.4L205.8,138.6L209.3,130.8L209.0,126.9L207.4,120.7L208.9,117.8L212.0,115.9L213.5,115.9L216.1,121.1L217.5,121.7L223.6,118.3L227.8,118.5L233.8,121.6L238.1,122.8L253.9,123.1L257.9,120.7L257.3,118.4L257.4,110.6L259.4,111.8L261.5,115.2L264.9,117.7L267.7,117.5L270.6,115.6L275.2,117.9L280.9,122.4L283.4,121.2L285.1,117.1L287.8,107.1L289.6,103.0Z","kotak":[201,54,569,334]},"jakarta":{"d":"M252.7,74.9L253.7,78.6L255.8,80.3L261.8,81.5L268.3,81.3L290.3,77.9L289.6,103.0L287.8,107.1L285.1,117.1L283.4,121.2L280.9,122.4L275.2,117.9L270.6,115.6L266.4,117.9L264.9,117.7L261.5,115.2L259.4,111.8L256.0,110.3L254.3,108.1L252.7,102.0L248.5,97.1L245.9,81.2L247.4,78.9Z","kotak":[246,75,290,122]},"banten":{"d":"M205.1,212.1L201.3,213.4L197.8,213.8L194.6,213.5L190.2,211.6L188.1,211.4L185.9,208.9L183.1,208.1L181.6,205.4L175.4,200.7L170.6,201.0L164.2,198.1L153.7,189.4L147.2,187.2L142.9,186.6L134.2,187.5L131.6,188.3L131.1,190.3L129.1,191.0L127.6,189.1L120.2,189.7L113.1,191.4L102.6,189.2L81.1,192.2L78.1,194.6L72.8,192.9L71.0,193.9L67.2,190.6L64.6,190.2L61.3,192.3L58.9,188.7L52.0,185.9L45.4,185.5L44.0,186.0L43.3,188.9L41.4,190.9L40.1,191.2L37.4,190.2L36.1,187.7L34.5,182.2L31.7,179.8L32.1,178.7L38.1,179.2L40.1,178.3L46.6,172.1L50.6,164.9L53.1,164.1L56.9,166.5L59.6,170.1L60.1,175.0L63.6,180.8L64.3,183.1L66.2,185.3L68.8,186.3L71.6,185.3L73.4,182.7L75.5,175.8L77.2,172.7L88.7,162.1L90.8,159.2L91.7,156.9L90.4,144.6L94.0,137.2L95.8,135.9L99.0,136.1L99.6,141.5L102.1,142.9L103.9,144.9L107.9,144.2L114.2,141.6L118.0,136.5L120.3,130.2L119.9,125.3L121.5,99.9L122.6,94.5L126.6,82.4L129.6,76.6L139.7,66.0L142.7,63.8L145.6,54.1L148.9,50.5L153.7,48.7L158.4,49.4L161.6,53.1L162.3,62.6L163.2,64.2L169.2,67.6L171.7,68.3L176.6,66.0L179.8,61.4L183.5,57.6L189.6,58.1L198.7,65.3L205.8,66.9L214.6,71.3L218.3,71.4L223.0,68.1L226.2,67.2L242.8,67.4L249.0,69.2L251.2,70.8L252.7,74.9L247.4,78.9L245.9,81.2L248.5,97.1L252.7,102.0L254.3,108.1L256.0,110.3L257.4,110.6L257.3,118.4L257.9,120.7L253.9,123.1L238.1,122.8L233.8,121.6L227.8,118.5L223.6,118.3L217.5,121.7L216.1,121.1L213.5,115.9L212.0,115.9L208.9,117.8L207.4,120.7L209.0,126.9L209.3,130.8L205.8,138.6L205.2,143.4L208.3,168.8L210.8,174.4L217.4,176.7L220.2,179.2L219.9,181.5L211.8,189.3L206.2,199.4L204.0,206.5ZM38.6,143.9L38.5,153.4L37.4,158.7L35.0,161.0L32.5,161.8L29.8,165.3L28.1,166.1L26.7,165.1L27.0,162.6L29.5,158.0L27.7,157.2L26.7,155.7L25.6,152.0L19.3,158.5L17.5,159.1L17.2,156.4L20.1,152.7L27.5,146.8L28.6,147.9L29.8,146.5L31.5,145.5L33.6,145.4L34.1,144.5L35.3,144.0Z","kotak":[32,49,258,214]},"diy":{"d":"M853.2,390.1L834.4,389.0L833.0,388.5L830.9,386.4L823.4,384.5L818.0,381.9L818.0,382.9L810.2,379.3L799.6,377.0L790.0,371.7L785.5,371.3L781.4,366.7L777.9,363.7L772.0,362.8L736.2,344.2L737.2,339.3L747.0,325.5L748.3,322.9L748.7,320.0L748.5,316.1L749.9,313.0L753.2,311.6L764.3,312.7L765.9,312.4L766.6,313.1L767.0,317.0L767.8,318.7L774.0,311.9L790.0,300.2L793.9,295.8L799.3,319.4L801.6,324.8L804.0,328.6L808.4,332.6L814.5,334.2L825.4,334.5L830.6,334.0L840.0,335.9L842.9,337.5L844.1,339.1L844.8,342.0L845.0,348.8L845.7,352.8L846.6,378.5L847.2,380.0L848.4,381.0L850.4,380.1L852.2,380.2Z","kotak":[736,296,853,390]}};
+const GUNUNG = [['banten',106.03,-6.27,'Karang'],['jabar',106.73,-6.74,'Salak'],['jabar',107.0,-6.80,'Gede'],['jabar',107.62,-6.78,'Tangkuban Parahu'],['jabar',107.8,-7.30,'Papandayan'],['jabar',108.4,-6.92,'Ciremai'],
+ ['jateng',109.21,-7.26,'Slamet'],['jateng',109.9,-7.24,'Dieng'],['jateng',110.40,-7.40,'Merbabu'],['jateng',110.88,-6.65,'Muria'],['diy',110.44,-7.60,'Merapi'],
+ ['jatim',111.24,-7.66,'Lawu'],['jatim',112.31,-7.95,'Kelud'],['jatim',112.60,-7.75,'Arjuno'],['jatim',112.93,-8.08,'Semeru'],['jatim',114.10,-8.10,'Raung-Ijen']];
+const titik = (bujur, lintang) => [(bujur-105)*146, (-5.55-lintang)*146*1.008];
+
+/* =====================================================================
+   3. GAMBAR BURUNG — semua menghadap ke kanan, bahu di titik (0,0)
+   ===================================================================== */
+const SAYAP = {
+ lebar:'M20,3C25,-30 16,-72 0,-106L-9,-97L-15,-107L-22,-95L-29,-101L-35,-87L-43,-90C-48,-58 -42,-24 -28,5Z',
+ bulat:'M16,3C20,-26 10,-60 -10,-78C-26,-85 -41,-74 -42,-58C-43,-36 -36,-14 -24,5Z',
+ lancip:'M16,3C20,-28 8,-66 -22,-94C-34,-80 -42,-56 -40,-38C-38,-22 -32,-8 -24,5Z'};
+$('dunia').querySelector('defs').insertAdjacentHTML('beforeend', Object.entries(SAYAP).map(([k,d]) => `<clipPath id="s-${k}"><path d="${d}"/></clipPath>`).join(''));
+// sayap: bentuk, warna bulu terbang, warna bulu penutup, tambahan
+const sayap = (b, terbang, tutup, extra='') => `<g clip-path="url(#s-${b})"><path d="${SAYAP[b]}" fill="${terbang}"/>${extra}<path d="M30,10C30,-24 16,-52 -4,-66C-8,-44 -20,-20 -34,10Z" fill="${tutup}"/><path d="M-10,-20L-26,-92M-18,-14L-38,-80M-24,-8L-46,-58M-2,-30L-10,-100" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/></g>`;
+const mata = (x,y,w='#fff',r=3.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${w}"/><circle cx="${x+.6}" cy="${y}" r="${r*.55}" fill="${INK}"/>`;
+const TUBUH = 'M50,-4C40,-18 8,-19 -20,-9C-36,-4 -46,1 -54,5C-32,17 8,21 32,14C46,10 54,4 50,-4Z';
+const perut = (w) => `<path d="M46,4C20,10 -20,8 -54,5C-32,17 8,21 32,14C40,12 46,8 46,4Z" fill="${w}"/>`;
+const GAMBAR = {
+ elang:{s:['lebar','#7a4a2a','#4d2c1b','<path d="M10,-84L-50,-66M14,-66L-50,-46" stroke="#e0bd90" stroke-width="5"/>'],
+  t:`<path d="M-40,0L-104,-12L-108,2L-104,16L-40,10Z" fill="#6d4327"/><path d="M-62,-4V11M-78,-7V13M-94,-10V15" stroke="#2f1b12" stroke-width="6"/>
+  <path d="M-8,16l-16,8l10,3" stroke="#f0b929" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${TUBUH}" fill="#5e3720"/>${perut('#e2bd92')}<path d="M30,6v7M16,8v9M2,9v9M-12,9v8M-26,8v6" stroke="#8a4b26" stroke-width="4"/>
+  <path d="M46,-18L26,-42L40,-24L36,-46L53,-20Z" fill="${INK}"/><path d="M26,-42l5,5M36,-46l3,6" stroke="#fff" stroke-width="3"/>
+  <path d="M34,-10C36,-24 58,-28 66,-14C70,-4 60,6 46,6C38,4 32,0 34,-10Z" fill="#b06a35"/><path d="M64,-14C74,-15 80,-8 77,1C74,-3 69,-4 64,-4Z" fill="#39404a"/><path d="M64,-13l5,0l0,6l-5,2z" fill="#f0c94a"/>${mata(57,-12,'#ffd43b')}`},
+ ekek:{s:['bulat','#8e2a26','#2f9a50','<path d="M-50,-50L-8,-90" stroke="#e8efe0" stroke-width="8"/>'],
+  t:`<path d="M-42,0L-84,-8L-88,4L-82,15L-42,10Z" fill="#2f9a50"/><path d="M-84,-8L-88,4L-82,15L-76,14L-79,4L-77,-7Z" fill="#f4f9ec"/><path d="${TUBUH}" fill="#3fb45f"/>${perut('#8ddc8d')}
+  <circle cx="50" cy="-9" r="16" fill="#4cc26c"/><path d="M34,-15C44,-20 58,-18 66,-9C56,-6 42,-6 32,-9Z" fill="${INK}"/><path d="M63,-15C74,-15 82,-9 84,-4C76,-2 68,-2 62,-4Z" fill="#e23b2a"/>${mata(54,-12,'#d4382a')}`},
+ luntur:{s:['bulat','#3a4a52','#1c7f73','<path d="M14,-62L-52,-38M12,-44L-52,-20" stroke="#cfe0a8" stroke-width="3"/>'],
+  t:`<path d="M-40,-2L-112,-6L-116,8L-108,14L-40,10Z" fill="#1d5f94"/><path d="M-112,10L-52,11" stroke="#fff" stroke-width="5"/><path d="${TUBUH}" fill="#1f8a78"/>${perut('#f8cf32')}<path d="M34,-6C42,0 42,10 34,14L20,17C28,8 28,0 24,-8Z" fill="#8fae9a"/>
+  <circle cx="50" cy="-8" r="16" fill="#2a9580"/><path d="M40,4C48,8 60,6 65,-3L52,-2Z" fill="#f8cf32"/><path d="M62,-15C72,-15 78,-8 77,-2C72,-3 66,-2 62,-3Z" fill="#ec5a34"/><circle cx="54" cy="-12" r="6.5" fill="#3aa0ec"/>${mata(54,-12)}`},
+ julang:{s:['lebar','#1d2530','#2a3644'],
+  t:`<path d="M-40,-2L-104,-12L-110,3L-102,17L-40,11Z" fill="#f7f1df"/><path d="${TUBUH}" fill="#1a212b"/>
+  <path d="M24,-14C34,-26 58,-32 70,-18C74,-6 62,6 44,8C32,8 24,0 24,-14Z" fill="#f3e6c4"/><path d="M26,-18C36,-31 58,-34 69,-20C56,-22 40,-18 28,-8Z" fill="#7a3d20"/>
+  <path d="M46,4C48,18 66,18 68,0Z" fill="#fbc62c"/><path d="M49,11C56,14 62,12 66,8" stroke="#26334a" stroke-width="3.5" fill="none"/>
+  <path d="M66,-20C88,-24 108,-12 116,6C100,-2 84,-1 66,0Z" fill="#efdca0"/><path d="M68,-8C86,-10 102,-4 114,5" stroke="#a88442" stroke-width="2" fill="none"/><path d="M68,-20C74,-28 86,-26 90,-18Z" fill="#d9b765"/><path d="M75,-24v5M81,-24v6" stroke="#8d6a30" stroke-width="2"/><circle cx="62" cy="-14" r="6" fill="#d8452e"/>${mata(62,-14)}`},
+ cekakak:{s:['bulat','#1f9fd6','#20308c','<ellipse cx="-14" cy="-70" rx="16" ry="9" fill="#fff"/>'],
+  t:`<path d="M-42,0L-78,-5L-80,4L-76,13L-42,10Z" fill="#1787c4"/><path d="${TUBUH}" fill="#2f3fae"/>${perut('#26309a')}
+  <path d="M30,-14C36,-28 62,-30 68,-12C70,2 56,14 36,14C26,8 26,-4 30,-14Z" fill="#6a3018"/><path d="M64,-17L106,-6L64,1Z" fill="#e8402a"/><path d="M66,-7L104,-6" stroke="#9c2415" stroke-width="1.6"/>${mata(56,-13)}`},
+ blekok:{s:['lancip','#ffffff','#f3f3ea'],
+  t:`<path d="M-44,6L-108,11M-44,10L-106,17" stroke="#e0b02c" stroke-width="4" stroke-linecap="round"/><path d="M-44,0L-74,0L-76,9L-44,11Z" fill="#fff"/><path d="${TUBUH}" fill="#3b4452"/>${perut('#fff')}
+  <path d="M22,-12C32,-20 44,-14 48,-4C48,10 38,18 26,17C16,8 16,-4 22,-12Z" fill="#c4623a"/><path d="M34,-12C38,-26 58,-28 65,-15C64,-4 54,4 42,4C36,0 32,-4 34,-12Z" fill="#edb765"/><path d="M38,-20L18,-26L36,-14Z" fill="#fff3d6"/><path d="M62,-18L100,-8L62,-6Z" fill="#f2c32f"/><path d="M84,-12.2L100,-8L84,-7.2Z" fill="${INK}"/>${mata(57,-15,'#ffe14a')}`},
+ bondol:{s:['bulat','#4a2c1c','#6b4129'],
+  t:`<path d="M-40,-2L-76,-4L-82,5L-74,13L-40,11Z" fill="${INK}"/><path d="${TUBUH}" fill="#6b4129"/>${perut('#fff')}<path d="M44,2C20,8 -10,8 -40,6C-20,18 10,21 32,14Z" fill="#fff"/>
+  <path d="M26,-14C34,-30 62,-30 67,-11C68,4 54,14 38,14C28,8 24,-2 26,-14Z" fill="#241712"/><path d="M62,-20C74,-19 82,-10 82,-5C74,-1 68,0 62,-1Z" fill="#7f95ab"/>${mata(54,-13,'#fff',4)}`},
+ trulek:{s:['lancip','#20242c','#6e5a4a'],
+  t:`<path d="M-44,8L-112,14M-44,12L-108,21" stroke="#f0a63a" stroke-width="4" stroke-linecap="round"/><path d="M-40,-2L-80,-4L-84,5L-78,13L-40,11Z" fill="#fff"/><path d="M-72,-4L-80,-4L-84,5L-78,13L-70,13Z" fill="#20242c"/><path d="${TUBUH}" fill="#75604f"/>${perut('#8c7765')}<path d="M10,8C0,10 -16,10 -26,8C-20,17 0,19 8,18Z" fill="#20242c"/>
+  <path d="M32,-10C34,-26 58,-28 65,-14C67,-2 56,5 44,5C36,3 32,-2 32,-10Z" fill="#20242c"/><path d="M62,-15L88,-9L63,-5Z" fill="#2b2f36"/><path d="M58,-12C68,-10 68,4 60,9C56,2 55,-6 58,-12Z" fill="#ffd83c"/>${mata(54,-15,'#ffe9a0')}`},
+};
+const lukis = b => { const g = GAMBAR[b.id]; return `<g class="sj" opacity=".8">${sayap(...g.s)}</g>${g.t}<g class="sd">${sayap(...g.s)}</g>`; };
+Object.assign(GAMBAR, {
+ merak:{s:['bulat','#a5542a','#1f6f78','<path d="M14,-58L-52,-34M14,-44L-52,-20" stroke="#5a2c18" stroke-width="4"/>'],vb:'-190 -112 300 150',
+  t:`<path d="M-30,-8C-90,-22 -150,-14 -186,2C-190,14 -170,26 -140,28C-100,30 -60,22 -30,14Z" fill="#2f8f4e"/><path d="M-40,-2C-90,-10 -140,-6 -176,6M-40,8C-90,10 -130,14 -166,18" stroke="#1d6a3a" stroke-width="3" fill="none"/>${[[-166,6],[-140,-4],[-138,18],[-110,4],[-108,-11],[-104,20],[-80,8]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="6.5" fill="#d99a3a"/><ellipse cx="${x+1}" cy="${y}" rx="5.5" ry="4" fill="#25a6b0"/><circle cx="${x+2}" cy="${y}" r="2.4" fill="#1c2a78"/>`).join('')}
+  <path d="${TUBUH}" fill="#238066"/><path d="M22,-8C36,-18 50,-34 58,-48C66,-54 76,-46 73,-38C64,-24 58,-2 40,12C26,14 18,4 22,-8Z" fill="#2fa06a"/><path d="M36,-14l10,4M42,-23l10,4M48,-32l9,4M32,-4l10,4" stroke="#c9cf4e" stroke-width="3"/>
+  <circle cx="68" cy="-46" r="11" fill="#1f7fa0"/><path d="M68,-46C74,-48 78,-44 76,-38L69,-38Z" fill="#f4cf3e"/><path d="M77,-49L90,-43L77,-40Z" fill="#4a4a44"/><path d="M64,-55L54,-78M66,-56L60,-82M68,-57L67,-82" stroke="#1d6a3a" stroke-width="3.4" stroke-linecap="round"/>${mata(70,-49)}`},
+ elbon:{s:['lebar','#b5592a','#c96f38','<path d="M30,-88L-60,-70V-120H30Z" fill="#2b2320"/>'],
+  t:`<path d="M-40,-2L-96,-10L-102,3L-96,16L-40,11Z" fill="#c06a35"/><path d="M-96,-10L-102,3L-96,16L-90,15L-94,3L-90,-9Z" fill="#f0d3ae"/><path d="${TUBUH}" fill="#b5592a"/><path d="M18,-15C30,-20 46,-16 50,-4C54,4 46,10 32,14C22,16 12,17 6,17C16,8 20,-2 18,-15Z" fill="#fff"/>
+  <path d="M-6,17l-14,7l10,3" stroke="#f0b929" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M34,-10C36,-26 58,-29 66,-14C70,-4 60,6 46,7C38,5 32,0 34,-10Z" fill="#fff"/><path d="M20,-8l12,-4M22,2l12,-3" stroke="#d9cfc4" stroke-width="2"/><path d="M64,-14C75,-15 81,-8 77,1C74,-3 69,-4 64,-4Z" fill="#c9cfa8"/><path d="M73,-9C80,-6 79,-2 77,1C75,-3 72,-4 70,-4Z" fill="#59604a"/>${mata(56,-12,'#7a3d20')}`},
+ bubut:{s:['bulat','#a5562c','#8a4524'],
+  t:`<path d="M-38,-4L-118,-10L-126,4L-116,18L-38,12Z" fill="#20222b"/><path d="M-60,2H-116" stroke="#3b3f50" stroke-width="3"/><path d="${TUBUH}" fill="#24262f"/>${perut('#181a21')}<path d="M32,-10C34,-27 58,-29 66,-13C68,0 56,8 44,8C36,6 32,0 32,-10Z" fill="#2a2d38"/><path d="M62,-20C76,-20 84,-10 83,0C76,-5 68,-5 62,-4Z" fill="#3d4048"/>${mata(56,-13,'#e23b2a',4.4)}`},
+ bluwok:{s:['lebar','#20242c','#ffffff'],vb:'-125 -112 260 150',
+  t:`<path d="M-44,6L-122,16M-44,11L-118,24" stroke="#c4746a" stroke-width="5" stroke-linecap="round"/><path d="M-40,-2L-78,-5L-82,4L-78,12L-40,11Z" fill="#20242c"/><path d="${TUBUH}" fill="#fff"/>${perut('#efece2')}<path d="M26,-10C44,-22 60,-22 76,-24C82,-20 82,-12 76,-9C62,-6 50,4 36,10C24,8 20,-2 26,-10Z" fill="#fff"/>
+  <circle cx="78" cy="-17" r="11" fill="#fff"/><path d="M76,-27C88,-27 92,-18 88,-8C80,-7 74,-12 74,-18Z" fill="#d6402c"/><path d="M86,-24C106,-22 124,-10 132,8C114,0 100,-6 85,-9Z" fill="#f0b53a"/>${mata(82,-19)}`},
+ udang:{s:['bulat','#1c2b52','#24427f'],
+  t:`<path d="M-40,0L-66,-3L-68,4L-64,12L-40,10Z" fill="#1c2b52"/><path d="M10,-14C-10,-16 -34,-8 -54,3L-30,4C-10,2 6,-4 10,-14Z" fill="#6fd0ee"/><path d="${TUBUH}" fill="#22396f"/><path d="M4,-15C-14,-14 -34,-6 -52,4C-30,2 -8,-2 4,-15Z" fill="#7bd6f2"/>${perut('#fff')}<path d="M28,-8C40,-4 46,4 42,11C34,15 26,16 20,17C28,8 30,0 28,-8Z" fill="#3f8fd0"/>
+  <path d="M30,-12C34,-30 60,-30 67,-12C69,0 56,8 42,8C34,4 28,-2 30,-12Z" fill="#22396f"/><path d="M38,-23l5,2M46,-26l5,2M54,-25l4,3M36,-15l5,2" stroke="#7bd6f2" stroke-width="2.6"/><path d="M34,0C44,-2 58,-2 65,-4C62,6 50,9 42,8C38,6 35,4 34,0Z" fill="#fff"/><path d="M64,-16L108,-7L64,-1Z" fill="#23242c"/>${mata(57,-13)}`},
+ gelatik:{s:['bulat','#6c7f95','#8ea2b6'],
+  t:`<path d="M-40,-2L-80,-5L-86,4L-78,13L-40,11Z" fill="${INK}"/><path d="${TUBUH}" fill="#8ea2b6"/>${perut('#e5b2b0')}<path d="M26,-14C34,-31 62,-31 67,-11C68,5 54,13 40,13C30,8 24,-2 26,-14Z" fill="${INK}"/><ellipse cx="46" cy="-4" rx="12" ry="8.5" fill="#fff"/><path d="M62,-21C76,-20 84,-10 83,-4C75,0 68,0 62,-1Z" fill="#e8506a"/><circle cx="55" cy="-14" r="5.6" fill="#e8506a"/>${mata(55,-14)}`},
+ jalak:{s:['lancip','#1c1e26','#aab0b4','<ellipse cx="-20" cy="-52" rx="14" ry="8" fill="#fff"/>'],
+  t:`<path d="M-40,-1L-82,-6L-86,4L-80,14L-40,11Z" fill="#1c1e26"/><path d="M-82,-6L-86,4L-80,14L-74,13L-78,4L-75,-5Z" fill="#fff"/><path d="${TUBUH}" fill="#c3c8ca"/>${perut('#fff')}<path d="M24,-14C32,-22 46,-18 50,-6C50,8 40,14 26,16C18,8 18,-4 24,-14Z" fill="#fff"/><path d="M42,-24L22,-32L34,-18Z" fill="#fff"/><path d="M33,-11C36,-27 58,-28 65,-14C66,-2 54,6 43,6C36,3 32,-2 33,-11Z" fill="#fff"/><path d="M50,-19C58,-20 64,-16 65,-10L52,-8Z" fill="#f6c52e"/><path d="M63,-16L88,-7L63,-4Z" fill="#f0b52a"/>${mata(56,-13,'#5b4a2a')}`},
+ kuntul:{s:['lancip','#ffffff','#f2f0e6'],
+  t:`<path d="M-44,6L-110,11M-44,10L-108,17" stroke="#4a4a42" stroke-width="4" stroke-linecap="round"/><path d="M-44,0L-74,0L-76,9L-44,11Z" fill="#fff"/><path d="${TUBUH}" fill="#fbfaf4"/>${perut('#e9e6d8')}<path d="M-4,-15C-18,-14 -34,-8 -44,2C-28,0 -10,-4 -4,-15Z" fill="#eebf7a"/><path d="M22,-12C32,-20 44,-14 48,-4C48,10 38,18 26,17C16,8 16,-4 22,-12Z" fill="#f3cf94"/><path d="M34,-12C38,-27 58,-29 65,-15C64,-4 54,4 42,4C36,0 32,-4 34,-12Z" fill="#eda54c"/><path d="M62,-19L92,-9L62,-5Z" fill="#f2c02c"/>${mata(56,-15,'#ffe14a')}`},
+});
+
+/* =====================================================================
+   4. PEMANDANGAN — sawah berundak, kelapa, saung
+   ===================================================================== */
+const garis = (y, a, f) => { let d=''; for (let x=0; x<=1600; x+=40) d += `${x?'L':'M'}${x},${(y + a*Math.sin(x/230+f) + a*.5*Math.sin(x/97+f*2)).toFixed(1)}`; return d; };
+const WARNA = [['#a9cf4f','#7fae35'],['#8fd0d6','#4c9d6a'],['#7cc04a','#4f9436'],['#e6c94c','#bd9a2d'],['#5fb046','#388034'],['#8cc94a','#4f9032']];
+{ let petak = '', y = 716;
+WARNA.forEach(([isi, tua], i) => {
+  const a = 7 + i*2, f = i*1.7+1, h = 24 + i*6;
+  petak += `<path d="${garis(y, a, f)}V900H0Z" fill="${tua}"/><path d="${garis(y+6+i, a, f)}V900H0Z" fill="${isi}"/>`;
+  if (i===1) petak += `<path d="${garis(y+h*.45, a*.8, f)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="90 210 40 160"/>`;
+  for (let k=0; k<3; k++) petak += `<path d="${garis(y+15+i*2+k*(9+i*2.4), a, f)}" fill="none" stroke="${i===1?'#2f8a4e':tua}" stroke-width="${5+i*1.3}" stroke-dasharray="${2+i*.4} ${10+i*3+k}" stroke-dashoffset="${k*7}"/>`;
+  y += h;
+});
+$('sawah').innerHTML = petak; }
+const kelapa = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="goyang" style="animation-delay:${-x%5}s"><path d="M-7,0C-4,-70 6,-130 26,-190L33,-187C16,-128 8,-66 8,0Z" fill="#7b5a3a"/><path d="M1,0C2,-66 12,-128 33,-187L26,-190" fill="#a37c50"/>${[-172,-146,-118,-88,-60,-30,-4,18].map((g,i)=>`<path transform="translate(29 -189) rotate(${g})" d="M0,0C30,-16 70,-12 98,14C66,8 34,8 0,5Z" fill="${i%2?'#2f8a48':'#1f6e3c'}"/>`).join('')}<circle cx="24" cy="-180" r="7" fill="#c98a35"/><circle cx="36" cy="-179" r="7" fill="#a86d26"/></g></g>`;
+$('depan').innerHTML = kelapa(60,800,.95) + kelapa(118,812,.7) + kelapa(1535,800,1) + kelapa(1470,808,.68) + kelapa(610,780,.4) + kelapa(1030,778,.42) +
+ `<g transform="translate(1290 792) scale(.8)"><path d="M-46,0V-46M46,0V-46M-26,-4V-46M30,-4V-46" stroke="#5d4026" stroke-width="6"/><path d="M-54,-22H54V-12H-54Z" fill="#a9743f"/><path d="M-72,-44L-34,-86H34L72,-44Z" fill="#c99a4a"/><path d="M-72,-44L-34,-86H-8L-24,-44Z" fill="#a8792f"/></g>
+  <g transform="translate(330 806) scale(.7)" class="goyang"><path d="M0,0V-92M-38,-62H38" stroke="#6b4a2b" stroke-width="6"/><path d="M-36,-70H36V-54L20,-56V-20H-20V-56L-36,-54Z" fill="#d8472e"/><circle cy="-86" r="13" fill="#f2d39a"/><path d="M-30,-90L0,-118L30,-90Z" fill="#d6a947"/></g>`;
+
+/* =====================================================================
+   5. PETA — gambar provinsi dan kamera yang mendekat
+   ===================================================================== */
+const pulau = p => (p.pulau||[]).map(([a,b]) => { const [x,y] = titik(a,b); return `M${x-2.6},${y}a2.6,2 0 1,0 5.2,0a2.6,2 0 1,0 -5.2,0Z`; }).join('');
+$('peta').innerHTML = PROVINSI.map(p => { const d = BENTUK[p.id].d + pulau(p); return `<g class="prov" id="p-${p.id}">
+  <path d="${d}" style="fill:var(--tepi);stroke:var(--tepi)" stroke-width="9" stroke-linejoin="round" opacity=".55" vector-effect="non-scaling-stroke" pointer-events="none"/>
+  <path class="dasar" d="${d}" fill="${p.tua}" stroke="${p.tua}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <path class="atas" d="${d}" fill="${p.warna}" stroke="#fffdf0" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="${d}" fill="url(#padi)" pointer-events="none"/></g>`; }).join('');
+// lapisan pantai dan dasar digambar dulu supaya tidak menutupi tetangga
+[...document.querySelectorAll('.prov')].forEach(g => g.addEventListener('click', () => !prov && buka(g.id.slice(2))));
+
+let prov = null, lihat = {}, kam = null, buram = 0;
+const LETAK = {banten:[105.98,-6.62],jakarta:[106.83,-5.86],jabar:[107.6,-6.62],jateng:[110.05,-6.98],diy:[110.42,-8.38],jatim:[112.3,-7.42]};
+function ukur() { const w = innerWidth, h = innerHeight, s = Math.max(w/1600, h/900); lihat = {w:w/s, h:h/s, x:800-w/s/2, y:900-h/s, s, sempit:w<=640, skala:Math.min(1.1, Math.max(.6, w/s/1300))}; if (prov) aturSlot(); }
+function tujuan() { // kotak yang harus terlihat kamera
+  if (!prov) { const z = Math.min(lihat.w*.95/1410, lihat.h*.5/500); return {z, x:800 - 705*z, y:lihat.y + lihat.h*(lihat.sempit?.56:.585) - 262*z}; }
+  let [a,b,c,d] = BENTUK[prov.id].kotak; for (const q of prov.burung) { const [x,y] = titik(q[1],q[2]); a=Math.min(a,x); b=Math.min(b,y); c=Math.max(c,x); d=Math.max(d,y); }
+  const z = Math.min(lihat.w*(lihat.sempit?.84:.62)/(c-a), lihat.h*(lihat.sempit?.34:.44)/(d-b));
+  return {z, x:800 - (a+c)/2*z, y:lihat.y + lihat.h*(lihat.sempit?.5:.51) - (b+d)/2*z};
+}
+function gambarTanda() {
+  const f = 15/lihat.s, g = lihat.sempit && !prov ? .5 : prov ? 1.5 : .95;
+  $('tanda').innerHTML = GUNUNG.filter(q => !prov || q[0]===prov.id).map(q => `<g data-l="${q[1]},${q[2]}" pointer-events="none"><use href="#kerucut" transform="scale(${g})"/>${prov && !lihat.sempit ? `<text class="nama" y="${26*g/1.5+f*.6}" font-size="${13/lihat.s}" opacity=".85">${/Dieng|Tangkuban/.test(q[3])?"":"G. "}${q[3]}</text>` : ''}</g>`).join('')
+   + (prov || lihat.sempit ? '' : PROVINSI.map(p => `<g data-l="${LETAK[p.id]}" pointer-events="none"><text class="nama" font-size="${(p.id==='jakarta'||p.id==='diy'?15:19)/lihat.s}">${p.nama}</text></g>`).join(''))
+   + (prov ? prov.burung.map((q,i) => `<path id="tali${i}" fill="none" stroke="#12323c" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" pointer-events="none"/><g data-l="${q[1]},${q[2]}" pointer-events="none"><circle r="9" fill="#fffdf5"/><circle r="5.5" fill="#e8472b"/></g>`).join('') : '');
+}
+function aturSlot() { // pasangkan setiap burung dengan tempat terbang terdekat dari lokasinya
+  const T = tujuan(), n = prov.burung.length, kol = lihat.sempit?2:4, bar = lihat.sempit?3:2, xs = lihat.sempit?[.26,.74]:[.13,.37,.63,.87], ys = lihat.sempit?[.29,.49,.68]:[.3,.67];
+  const slot = []; for (let r=0;r<bar;r++) for (let c=0;c<kol;c++) slot.push([lihat.x+lihat.w*(xs[c]+(lihat.sempit?0:(r?-.015:.015))), lihat.y+lihat.h*(ys[r]+(c%2?.03:0))]);
+  const pin = prov.burung.map(q => { const [x,y] = titik(q[1],q[2]); return [T.x+x*T.z, T.y+y*T.z]; });
+  let baik = 1e18, hasil = []; const pakai = [];
+  const coba = (i, j) => { if (j>=baik) return; if (i===n) { baik=j; hasil=[...pakai]; return; } slot.forEach((s,k) => { if (pakai.includes(k)) return; pakai.push(k); coba(i+1, j+(s[0]-pin[i][0])**2+(s[1]-pin[i][1])**2); pakai.pop(); }); };
+  coba(0,0); prov.slot = hasil.map(k => slot[k]);
+}
+
+/* =====================================================================
+   6. ANIMASI TERBANG
+   ===================================================================== */
+let terbang = [], pilihan = null, waktu = 0, lalu = 0;
+const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches; let jalan = !tenang;
+function lepas(b, isi) {
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('class','burung');
+  g.innerHTML = `<g class="bd"><ellipse cx="0" cy="-15" rx="${b.ukuran<.8?105:94}" ry="78" fill="transparent"/>${lukis(b)}</g>${isi.lokasi?`<text class="nama"><tspan x="0" class="n">${b.nama.replace(' jawa', b.id==='udang'?'':' jawa')}</tspan><tspan x="0" class="lok">${isi.lokasi}</tspan></text>`:''}`;
+  $('kawanan').append(g);
+  const e = {b, g, bd:g.querySelector('.bd'), tx:g.querySelector('text'), sj:g.querySelector('.sj'), sd:g.querySelector('.sd'), k:0, d:0, o:1, l:0, fase:terbang.length*1.9, ...isi};
+  g.addEventListener('click', () => pilih(b, e)); terbang.push(e);
+}
+function isiLangit() {
+  $('kawanan').innerHTML = ''; terbang = [];
+  if (prov) prov.burung.forEach((q,i) => lepas(B[q[0]], {slot:i, lokasi:q[3]}));
+  else ['julang','elang','kuntul','merak','jalak','bluwok','elbon','ekek'].forEach((id,i) => lepas(B[id], {mulai:i/8+.05, tinggi:[.24,.31,.27,.33,.22,.29,.25,.32][i]}));
+}
+function gambar(t) {
+  const dt = Math.min(.05, (t-lalu)/1000 || 0), h = c => tenang ? 1 : Math.min(1, dt*c); lalu = t; if (jalan) waktu += dt;
+  // kamera
+  const T = tujuan(); kam = kam || {...T}; const m = h(4.5);
+  kam.z *= (T.z/kam.z)**m; kam.x += (T.x-kam.x)*m; kam.y += (T.y-kam.y)*m; buram += ((prov?1:0)-buram)*h(7);
+  $('peta').setAttribute('transform', `translate(${kam.x.toFixed(2)} ${kam.y.toFixed(2)}) scale(${kam.z.toFixed(4)})`);
+  for (const p of PROVINSI) { const g = $('p-'+p.id), o = prov ? (p===prov ? 1 : 1-buram) : 1-buram; const v = p===terakhir ? 1 : o; g.style.opacity = v.toFixed(2); g.style.visibility = v<.02?'hidden':''; g.querySelector('.dasar').setAttribute('transform', `translate(0 ${((lihat.sempit?6:9)+buram*7)/kam.z})`); }
+  for (const g of $('tanda').children) if (g.dataset.l) { const [a,b] = g.dataset.l.split(',').map(Number), [x,y] = titik(a,b); g.setAttribute('transform', `translate(${(kam.x+x*kam.z).toFixed(1)} ${(kam.y+y*kam.z).toFixed(1)})`); }
+  // burung
+  const u = lihat.skala, L = lihat.w + 380; let sorot = 0, sx = 0, sy = 0;
+  for (const e of terbang) {
+    const {b} = e; let x, y, s = b.ukuran*u*(prov ? (lihat.sempit?.8:.92) : .62);
+    if (e.lokasi) { // terbang berputar kecil di tempatnya
+      e.d += (1-e.d)*h(2.6-e.slot*.18); const [px,py] = prov.slot[e.slot];
+      x = px + (b.id==='merak' ? 50*s : 0) + Math.sin(waktu*.7+e.fase)*16; y = py + Math.sin(waktu*1.1+e.fase*2)*9;
+      const mx = lihat.x-200-e.slot*90; x = mx+(x-mx)*e.d; y -= (1-e.d)*120;
+      const [bx,by] = titik(prov.burung[e.slot][1], prov.burung[e.slot][2]), ax = kam.x+bx*kam.z, ay = kam.y+by*kam.z, tali = $('tali'+e.slot);
+      if (tali) { tali.setAttribute('d', `M${ax.toFixed(1)},${ay.toFixed(1)}Q${((ax+x)/2).toFixed(1)},${((ay+y)/2-26).toFixed(1)} ${x.toFixed(1)},${(y+14*s).toFixed(1)}`); tali.setAttribute('opacity', (e.d>.9 && !pilihan ? 1 : 0)); }
+    } else { x = lihat.x - 190 + ((e.mulai*L + waktu*62) % L); y = lihat.y + lihat.h*(e.tinggi+(lihat.sempit?.04:0)) + Math.sin(waktu*.9+e.fase)*10; }
+    e.k += ((pilihan===e ? 1 : 0) - e.k)*h(5);
+    if (e.k > .002) { // burung terpilih mendekat
+      const tx = lihat.sempit ? 800 : lihat.x + lihat.w*.27, ty = lihat.y + lihat.h*(lihat.sempit ? .3 : .5);
+      x += (tx-x)*e.k; y += (ty-y)*e.k; s += ((lihat.sempit?1.05:1.85)*Math.min(1.15,Math.max(.85,u)) - s)*e.k;
+      if (e.k > sorot) { sorot = e.k; sx = x; sy = y - 12; }
+    }
+    e.o += ((pilihan && pilihan!==e ? .16 : 1) - e.o)*h(6);
+    e.g.setAttribute('opacity', ((b.status===4 ? .62 : 1)*e.o).toFixed(2));
+    const f = waktu*b.kepak + e.fase, diam = b.luncur && Math.sin(waktu*.55+e.fase) > -.1;
+    e.l += ((diam?1:0)-e.l)*h(3);
+    const q = (.15 + .85*Math.sin(f))*(1-e.l) + (.62+.05*Math.sin(waktu*2))*e.l; // buka-tutup sayap
+    e.sd.setAttribute('transform', `scale(1 ${q.toFixed(3)})`);
+    e.sj.setAttribute('transform', `translate(9 -4) skewX(-8) scale(.94 ${(q*.9+.1).toFixed(3)})`);
+    e.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    e.bd.setAttribute('transform', `translate(0 ${(-Math.cos(f)*3*(1-e.l)).toFixed(1)}) scale(${s.toFixed(3)}) rotate(${(-3+Math.cos(waktu*.9+e.fase)*3).toFixed(1)})`);
+    if (e.tx) e.tx.setAttribute('opacity', (1-e.k).toFixed(2));
+  }
+  const c = $('sorot'); c.setAttribute('opacity', (sorot*.78).toFixed(2)); c.setAttribute('cx', sx); c.setAttribute('cy', sy); c.setAttribute('r', lihat.sempit?125:225);
+  requestAnimationFrame(gambar);
+}
+const tulisanBurung = () => { const f = 1/lihat.s; for (const e of terbang) if (e.tx) { const y0 = 34*e.b.ukuran*lihat.skala + 15*f; e.tx.querySelector('.n').setAttribute('y', y0); e.tx.querySelector('.n').style.fontSize = (lihat.sempit?14:17)*f+'px'; const l = e.tx.querySelector('.lok'); l.setAttribute('y', y0+16*f); l.style.fontSize = 13*f+'px'; } };
+
+/* =====================================================================
+   7. SUARA — tiruan dengan Web Audio
+   ===================================================================== */
+let ac = null, bus = null;
+const durasi = b => Math.max(...b.lagu.map(n => n[0]+n[1]));
+function bunyikan(b) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    if (bus) bus.disconnect();
+    bus = ac.createGain(); bus.gain.value = .5; bus.connect(ac.destination);
+    const t0 = ac.currentTime + .06;
+    for (const [m, d, fr, j] of b.lagu) {
+      const t = t0+m, amp = ac.createGain(), v = b.id==='bondol' ? .16 : .3;
+      amp.gain.setValueAtTime(0, t); amp.gain.linearRampToValueAtTime(v, t+Math.min(.03,d*.25)); amp.gain.setValueAtTime(v, t+d*.6); amp.gain.linearRampToValueAtTime(0, t+d);
+      amp.connect(bus);
+      if (j === 'w') {
+        const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate*d), ac.sampleRate), z = buf.getChannelData(0); for (let i=0;i<z.length;i++) z[i] = Math.random()*2-1;
+        const n = ac.createBufferSource(), bp = ac.createBiquadFilter(); n.buffer = buf; bp.type='bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(fr[0],t); bp.frequency.linearRampToValueAtTime(fr[1],t+d); n.connect(bp).connect(amp); n.start(t); continue;
+      }
+      if (j === 'k') { const kk = ac.createOscillator(); kk.type = 'square'; kk.frequency.setValueAtTime(fr[0],t); kk.frequency.exponentialRampToValueAtTime(fr[1]/6,t+d); kk.connect(amp); kk.start(t); kk.stop(t+d+.02); continue; }
+      const o = ac.createOscillator(); o.type = j==='h' ? 'sawtooth' : 'sine';
+      fr.forEach((f,i) => i ? o.frequency.linearRampToValueAtTime(f, t+d*i/(fr.length-1)) : o.frequency.setValueAtTime(f,t));
+      if (j === 'h') { // getaran cepat memberi kesan serak
+        const g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(), bp = ac.createBiquadFilter();
+        l.type='square'; l.frequency.value = 46; lg.gain.value=.45; g.gain.value=.55; l.connect(lg).connect(g.gain); bp.type='bandpass'; bp.frequency.value = fr[0]*2; bp.Q.value=.7;
+        o.connect(g).connect(bp).connect(amp); l.start(t); l.stop(t+d+.02);
+      } else o.connect(amp);
+      o.start(t); o.stop(t+d+.02);
+    }
+    const D = durasi(b); let jarum = $('jarum'); const W = $('nada').clientWidth;
+    const maju = () => { jarum = $('jarum'); const p = (ac.currentTime-t0)/D; if (!jarum || pilihan?.b!==b || p>1) { jarum?.setAttribute('opacity',0); return; } jarum.setAttribute('opacity',1); jarum.setAttribute('transform',`translate(${Math.max(0,p)*W} 0)`); requestAnimationFrame(maju); };
+    maju();
+  } catch (err) { $('ucap').textContent = b.ucap + ' (Peramban ini tidak dapat memutar suara.)'; }
+}
+function gambarNada(b) { // garis naik turun = nada tinggi rendah
+  const W = $('nada').clientWidth || 180, D = durasi(b), F = b.lagu.flatMap(n=>n[2]), a = Math.min(...F)*.85, z = Math.max(...F)*1.1, Y = f => 44 - 40*(f-a)/(z-a);
+  $('nada').innerHTML = b.lagu.map(([m,d,fr,j]) => `<path ${j==='s'?'':'stroke-dasharray="1 5" stroke-width="5"'} d="${fr.map((f,i)=>`${i?'L':'M'}${(W*(m+d*i/(fr.length-1))/D).toFixed(1)},${Y(f).toFixed(1)}`).join('')}"/>`).join('') + '<line id="jarum" y1="0" y2="48" opacity="0"/>';
+}
+
+/* =====================================================================
+   8. PROVINSI, KARTU PENJELASAN, DAN DAFTAR
+   ===================================================================== */
+let terakhir = null, ketemu = new Set(); try { ketemu = new Set(JSON.parse(localStorage.getItem('burung-jawa')||'[]').filter(id => B[id])); } catch {}
+function buka(id, burung) {
+  tutup(); prov = id ? PROVINSI.find(p => p.id===id) : null; terakhir = prov || terakhir;
+  if (prov) { $('peta').append($('p-'+id)); aturSlot(); }
+  gambarTanda(); isiLangit(); tulisanBurung(); daftar(); segarkan();
+  $('h1').textContent = prov ? prov.nama : 'Peta burung Pulau Jawa';
+  $('ajakan').textContent = prov ? 'Klik burung untuk mengenalnya' : 'Klik salah satu provinsi untuk melihat burungnya';
+  $('balik').hidden = !prov;
+  if (burung) pilih(B[burung], terbang.find(e => e.b.id===burung));
+}
+function daftar() {
+  $('daftar').scrollLeft = 0;
+  if (prov) {
+    $('daftar').innerHTML = prov.burung.map(([id]) => `<button type="button" data-b="${id}"><svg viewBox="${GAMBAR[id].vb||'-118 -112 238 138'}" aria-hidden="true">${lukis(B[id])}</svg>${B[id].nama}</button>`).join('');
+    for (const d of $('daftar').children) d.addEventListener('click', () => pilih(B[d.dataset.b], terbang.find(e => e.b.id===d.dataset.b)));
+  } else {
+    $('daftar').innerHTML = PROVINSI.map(p => { const [a,b,c,d] = BENTUK[p.id].kotak; return `<button type="button" class="p" data-p="${p.id}"><svg viewBox="${a-3} ${b-3} ${c-a+6} ${d-b+6}" aria-hidden="true"><path d="${BENTUK[p.id].d}" fill="${p.warna}" stroke="${p.tua}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${p.nama}</button>`; }).join('');
+    for (const d of $('daftar').children) d.addEventListener('click', () => buka(d.dataset.p));
+  }
+}
+function segarkan() {
+  for (const d of $('daftar').children) if (d.dataset.b) { d.classList.toggle('belum', !ketemu.has(d.dataset.b)); d.setAttribute('aria-pressed', pilihan?.b.id===d.dataset.b); }
+  $('hitung').innerHTML = `<b>${ketemu.size} / ${BURUNG.length}</b>${ketemu.size===BURUNG.length ? 'semua ketemu!' : 'burung dikenal'}`;
+}
+function pilih(b, e) {
+  pilihan = e; $('kawanan').append(e.g); ketemu.add(b.id);
+  try { localStorage.setItem('burung-jawa', JSON.stringify([...ketemu])); } catch {}
+  const s = STATUS[b.status];
+  $('nama').textContent = b.nama; $('latin').textContent = b.latin;
+  $('cap').textContent = s.cap; $('cap').style.background = s.warna;
+  $('tangga').innerHTML = STATUS.map((x,i) => `<li class="${i===b.status?'on':''}" ${i<=b.status?`style="border-color:${s.warna}"`:''}>${x.langkah}</li>`).join('');
+  $('alasan').textContent = b.alasan; $('asal').textContent = b.asal; $('ucap').textContent = b.ucap; $('fakta').textContent = b.fakta;
+  $('catatan').innerHTML = b.status===4 ? 'Bunyi dugaan buatan komputer.' : `Tiruan komputer. <a href="https://xeno-canto.org/explore?query=${encodeURIComponent(b.xc||b.latin)}" target="_blank" rel="noopener">Cari rekaman aslinya di xeno-canto</a>`;
+  $('muncul').innerHTML = PROVINSI.filter(p => p.burung.some(q => q[0]===b.id)).map(p => `<button type="button" data-p="${p.id}" ${p===prov?'aria-current="true"':''}>${p.nama}</button>`).join('');
+  for (const d of $('muncul').children) d.addEventListener('click', () => d.dataset.p!==prov?.id && buka(d.dataset.p, b.id));
+  $('kartu').hidden = false; $('kartu').scrollTop = 0;
+  gambarNada(b); segarkan(); bunyikan(b);
+}
+function tutup() { pilihan = null; $('kartu').hidden = true; if (bus) bus.disconnect(); segarkan(); }
+$('tutup').addEventListener('click', tutup);
+$('balik').addEventListener('click', () => buka(null));
+$('putar').addEventListener('click', () => pilihan && bunyikan(pilihan.b));
+addEventListener('keydown', ev => { if (ev.key==='Escape' && !$('info').open) pilihan ? tutup() : prov && buka(null); });
+const tombolJeda = () => { $('jeda').textContent = jalan ? 'Jeda' : 'Terbangkan'; };
+$('jeda').addEventListener('click', () => { jalan = !jalan; tombolJeda(); });
+$('tanya').addEventListener('click', () => $('info').showModal());
+$('tutupInfo').addEventListener('click', () => $('info').close());
+addEventListener('resize', () => { ukur(); gambarTanda(); tulisanBurung(); });
+ukur(); tombolJeda(); buka(null); requestAnimationFrame(gambar);
+}
+</script>
+</body>
+</html>
